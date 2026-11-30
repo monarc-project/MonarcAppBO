@@ -434,16 +434,30 @@ release and publishes images using its tag. Pushing a tag, saving a draft or
 editing release notes does not start publishing. Prereleases receive their
 version tag without updating `latest`.
 
-Stage publishing is manual: open **Actions → MonarcAppBO stage images → Run workflow**,
-select the source branch (normally `stage`).
-It publishes `stage` and `stage-<commit>` tags. Normal pushes still run CI, but
-publish no images. The manual workflow must first exist on the default branch.
+Stage publishing is explicitly requested: use manual dispatch or push a
+`stage-image-*` tag. Both publish `stage` and `stage-<commit>` image tags.
+Ordinary branch pushes publish no images.
 
-You can also start it with GitHub CLI:
+Once GitHub has registered the workflow through an earlier run, start a build
+from any branch containing this workflow with GitHub CLI:
 
 ```bash
 gh workflow run stage-image.yml --repo monarc-project/MonarcAppBO --ref stage
 ```
+
+The **Actions → MonarcAppBO stage images → Run workflow** button requires the
+workflow on the default branch. If the workflow is new and GitHub CLI returns
+`workflow ... not found on the default branch`, build before merging by tagging
+the desired commit after committing the workflow changes:
+
+```bash
+git tag "stage-image-$(git rev-parse --short HEAD)"
+git push origin "refs/tags/stage-image-$(git rev-parse --short HEAD)"
+```
+
+This runs the workflow from the tagged commit without a GitHub release or a
+merge into the default branch. Use a new tag for each commit you want to build.
+BackOffice builds only the application image and has no `images` input.
 
 To build the GHCR variant locally after `scripts/prepare-release.sh`:
 

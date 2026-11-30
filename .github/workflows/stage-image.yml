@@ -1,8 +1,10 @@
 name: MonarcAppBO stage images
 
-# Start from Actions > Run workflow and select the source branch.
+# Dispatch a branch, or push an explicit stage-image-* tag before merging.
 on:
   workflow_dispatch:
+  push:
+    tags: ['stage-image-*']
 
 concurrency:
   group: ghcr-stage
@@ -14,6 +16,7 @@ permissions:
 
 jobs:
   publish-stage-app-image:
+    if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
