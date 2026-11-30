@@ -111,6 +111,11 @@ do
  sudo sed -i "s/^\($key\).*/\1 = $(eval echo \${$key})/" $PHP_INI
 done
 
+# Ubuntu Apache denies executable writable memory; keep that hardening enabled.
+sudo tee /etc/php/8.4/apache2/conf.d/99-monarc-pcre.ini > /dev/null <<'INI'
+pcre.jit=0
+INI
+
 echo -e "\n--- Configuring Xdebug for development ---\n"
 sudo bash -c "cat << EOF > $XDEBUG_CFG
 zend_extension=xdebug.so

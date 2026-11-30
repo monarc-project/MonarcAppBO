@@ -151,9 +151,12 @@ EOF
     php ./vendor/robmorgan/phinx/bin/phinx migrate -c ./module/Monarc/Core/migrations/phinx.php
     php ./vendor/robmorgan/phinx/bin/phinx migrate -c ./module/Monarc/BackOffice/migrations/phinx.php
 
-    # Create initial user and client (seeds are idempotent)
-    echo -e "${YELLOW}Creating initial user and client...${NC}"
-    php ./vendor/robmorgan/phinx/bin/phinx seed:run -c ./module/Monarc/BackOffice/migrations/phinx.php
+    # Seed failures are reported without preventing application startup.
+    echo -e "${YELLOW}Creating initial administrator...${NC}"
+    if ! php ./vendor/robmorgan/phinx/bin/phinx seed:run -c ./module/Monarc/BackOffice/migrations/phinx.php; then
+        echo -e "${YELLOW}Initial administrator seed failed; initialization will continue.${NC}"
+        echo -e "${YELLOW}If needed, rerun the seed manually after startup.${NC}"
+    fi
 
     # Set permissions
     echo -e "${YELLOW}Setting permissions...${NC}"
