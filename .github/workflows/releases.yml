@@ -60,7 +60,7 @@ jobs:
 
     - name: create artifact archive
       run: |
-        tar --exclude .git --exclude .github -zcf '../${{ steps.repository.outputs.pathref }}.tar.gz' .
+        tar --exclude .git --exclude .github --exclude ./data -zcf '../${{ steps.repository.outputs.pathref }}.tar.gz' .
 
     - name: Upload archive to the published release
       env:
