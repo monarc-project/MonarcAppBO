@@ -106,6 +106,10 @@ services:
       dockerfile: docker/production/Dockerfile
       args:
         NEXT_PUBLIC_BASE_PATH: /scenario
+        SCENARIO_OFFICE: backoffice
+        SCENARIO_DEPLOYMENT_ENV: development
+        SCENARIO_COOKIE_MODE: local-http
+        SCENARIO_PUBLIC_ORIGIN: ${SCENARIO_PUBLIC_ORIGIN:-http://127.0.0.1:5002}
     environment:
       SCENARIO_ENABLED: ${SCENARIO_ENABLED:-false}
       SCENARIO_BASE_PATH: /scenario
